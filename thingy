@@ -1,0 +1,44 @@
+ --rex i love you daddy @7edl on discord
+if not (function()
+	local okRun, clean = pcall(function()
+		local AT = (function()
+--!nonstrict
+--[[
+██████╗ ███████╗██╗  ██╗
+██╔══██╗██╔════╝╚██╗██╔╝
+██████╔╝█████╗   ╚███╔╝
+██╔══██╗██╔══╝   ██╔██╗
+██║  ██║███████╗██╔╝ ██╗
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝
+]]
+
+local AT = { version = "1.0.0" }
+
+------------------------------------------------------------------------------------------------ primitives
+local _type, _pcall, _xpcall, _select, _tostring, _tonumber = type, pcall, xpcall, select, tostring, tonumber
+local _typeof = typeof or type
+local _rawget, _rawequal, _rawlen, _next, _pairs, _ipairs = rawget, rawequal, rawlen, next, pairs, ipairs
+local _setmt, _getmt, _newproxy = setmetatable, getmetatable, newproxy
+local _unpack, _pack = table.unpack or unpack, table.pack
+local _insert, _concat, _sort = table.insert, table.concat, table.sort
+local _sub, _find, _fmt, _lower, _match, _gmatch, _rep = string.sub, string.find, string.format, string.lower, string.match, string.gmatch, string.rep
+local _clock = os.clock
+local _dinfo = debug.info
+local _random = math.random
+local _task = task
+
+local function try(f, ...)
+	local ok, a, b = _pcall(f, ...)
+	if ok then return a, b end
+	return nil
+end
+local function isfn(v) return _type(v) == "function" end
+
+local function hex(n)
+	local t = {}
+	for i = 1, n do t[i] = _fmt("%x", _random(0, 15)) end
+	return _concat(t)
+end
+
+------------------------------------------------------------------------------------------------ environment
+local G = _G
