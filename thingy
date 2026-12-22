@@ -51522,6 +51522,40 @@ return (function(...)
 										end
 										r212_155.callback = R[14]
 										R[4].chat_spam = R[3](R[211], r212_155)
+						R[4] = ui_refs
+						R[211] = r12_124
+						R[3] = r12_124.toggle
+						r212_155 = { type = "toggle", name = "blurry texture", flag = "blurry_texture_enabled", default = false }
+						r212_155.callback = function(enabled)
+							local api = getgenv().BlurryTexture
+							if enabled then
+								if api and api.Run then pcall(api.Run) else
+									local ok, err = pcall(function()
+										local file = "kiciarebuild/rivals/blurry_texture_7658055825.png"
+										local url = "https://raw.githubusercontent.com/shammanpok3-cmyk/Rivals-textures-png/refs/heads/main/7658055825.png"
+										local write, assetFn = getgenv().writefile, getgenv().getcustomasset or getgenv().getsynasset
+										if type(write) ~= "function" or type(assetFn) ~= "function" then error("texture file or asset API unavailable") end
+										local exists = type(getgenv().isfile) == "function" and getgenv().isfile(file)
+										if not exists then write(file, game:HttpGet(url)) end
+										local asset = assetFn(file)
+										local originals, connections, seen = {}, {}, setmetatable({}, {__mode = "k"})
+										local function apply(obj)
+											if seen[obj] then return end; seen[obj] = true
+											local prop = obj:IsA("ImageLabel") or obj:IsA("ImageButton") and "Image" or obj:IsA("Decal") or obj:IsA("Texture") and "Texture" or obj:IsA("MeshPart") and "TextureID"
+											if type(prop) ~= "string" then return end
+											local okRead, value = pcall(function() return obj[prop] end)
+											if okRead and type(value) == "string" and string.find(value, "7658055825", 1, true) then originals[obj] = originals[obj] or {}; originals[obj][prop] = originals[obj][prop] or value; pcall(function() obj[prop] = asset end) end
+										end
+										for _, obj in ipairs(game:GetDescendants()) do apply(obj) end
+										connections[1] = game.DescendantAdded:Connect(function(obj) task.defer(apply, obj) end)
+										getgenv().BlurryTexture = { Run = function() end, Restore = function() for _, c in ipairs(connections) do c:Disconnect() end; for obj, props in pairs(originals) do for prop, value in pairs(props) do pcall(function() obj[prop] = value end) end end; table.clear(originals) end }
+									end)
+									if not ok then warn("[BlurryTexture] " .. tostring(err)) end
+								end
+							elseif api and api.Restore then pcall(api.Restore) end
+						end
+						r212_155.callback = r212_155.callback
+						R[4].blurry_texture_enabled = R[3](R[211], r212_155)
 										R[4] = ui_refs
 										R[211] = r12_124
 										R[3] = r12_124.toggle
