@@ -3046,7 +3046,7 @@ local menu_scale = {}; do
     local REF_HEIGHT = 840 -- PC: the screen height at which 100% is Sleepy's own size (565 px is two thirds of it)
     local MAX_BASE = 2
     local MARGIN = 32
-    local TOUCH_MARGIN = 48
+    local TOUCH_MARGIN = 24
 
     local percent = 100
     local touch = false
@@ -3116,7 +3116,7 @@ local menu_scale = {}; do
     -- the window (PC or mobile copy), right after it made its UIScale
     function menu_scale.attach(frame, object, is_touch)
         main, scaler, touch = frame, object, is_touch == true
-        percent = touch and 50 or 100
+        percent = touch and 42 or 100
         design = Vector2.new(frame.Size.X.Offset, frame.Size.Y.Offset)
 
         table.insert(library.connections, workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(watch))
@@ -32542,6 +32542,15 @@ return (function(...)
 							if not clone_b then -- [network] the original's mobile branch goes past the key (block 9223 -> 7347)
 								R[3](R[4], aimbot_visualise_range)
 							end
+							if UserInputService then
+								UserInputService.InputBegan:Connect(function(input, processed)
+									if processed or input.UserInputType ~= Enum.UserInputType.Gamepad1 then return end
+									if input.KeyCode == Enum.KeyCode.ButtonR1 then Config.Aimlock.AimLockActive = true end
+								end)
+								UserInputService.InputEnded:Connect(function(input)
+									if input.UserInputType == Enum.UserInputType.Gamepad1 and input.KeyCode == Enum.KeyCode.ButtonR1 then Config.Aimlock.AimLockActive = false end
+								end)
+							end
 							R[4] = ui_refs
 							R[191] = R[14]
 							R[3] = R[14].toggle
@@ -57623,8 +57632,14 @@ return (function(...)
 											if not cosmetic_ui2.window then
 												do return end
 											end
-											-- [fix 11-07] cosmetic window rescale code missing; was an endless loop
-											do return end
+											if not currentCamera then do return end end
+											local viewport = currentCamera.ViewportSize
+											local window = cosmetic_ui2.window
+											local scale = cosmetic_ui2.scale
+											local baseSize = window.AbsoluteSize / math.max(scale.Scale, 0.01)
+											local fit = math.min((viewport.X - 24) / math.max(baseSize.X, 1), (viewport.Y - 24) / math.max(baseSize.Y, 1))
+											scale.Scale = math.clamp(fit, 0.35, 0.78)
+											window.Position = UDim2.fromScale(0.5, 0.5)
 										end
 										vC = R[1]
 										cosmetic_ui_fit = R[3]
