@@ -1,0 +1,2176 @@
+--- a/reefhub_lua_mobile_legit _1_ _1_.lua
++++ b/reefhub_lua_mobile_legit _1_ _1_.lua
+@@ -30185,9 +30185,6 @@
+ 											true_ = false
+ 										end
+ 										menu_open_state = true_
+-										if cosmetic_changer_sync then
+-											task.spawn(cosmetic_changer_sync)
+-										end
+ 										if music_player_sync then
+ 											task.spawn(music_player_sync)
+ 										end
+@@ -51741,28 +51738,6 @@
+ 										local toggle_c = ViewmodelExtraSection
+ 										R[211] = toggle_c
+ 										toggle_c = toggle_c.toggle
+-										local r212_140 = {}
+-										r212_140.type = "toggle"
+-										r212_140.name = "show cosmetics changer"
+-										r212_140.flag = "cosmetics_changer_show"
+-										r212_140.default = false
+-										r212_140.seperator = true
+-										local flags_b_ref_186 = flags_b
+-										CLOSEK(R, 13)
+-										R[13] = function(...)
+-											flags_b_ref_186.cosmetics_changer_show = (...)
+-											if not cosmetic_changer_sync then
+-												do return end
+-											end
+-											if not (897 <= (fn_value(1169))) then
+-												-- [fix 11-07] anti-tamper trap: was an endless loop (freeze); unreachable with the right values
+-												do return end
+-											end
+-											task.spawn(cosmetic_changer_sync)
+-											do return end
+-										end
+-										r212_140.callback = R[13]
+-										R[4].cosmetics_changer_show = toggle_c(R[211], r212_140)
+ 										R[4] = ui_refs
+ 										toggle_c = ViewmodelExtraSection
+ 										R[211] = toggle_c
+@@ -57451,2134 +57426,12 @@
+ 											end
+ 										end
+ 									end
+-									do
+-										COSMETIC_SELECTED = Color3.new(0.133333, 0.34902, 0.0980392)
+-										COSMETIC_DEFAULT = Color3.fromRGB(51, 51, 51)
+-										COSMETIC_CELL = 88
+-										COSMETIC_CELL_MOBILE = R[118][65] -- K[65] = 60
+-										COSMETIC_GRID_MOBILE = 100
+-										R[3] = Enum.Font
+-										COSMETIC_FONT = R[3].RobotoMono
+-										R[3] = {}
+-										R[3].mode = "skin"
+-										R[3].weapon_slots = {}
+-										R[5] = {}
+-										R[5].skin = {}
+-										R[3].cosmetic_slots = R[5]
+-										R[5] = {}
+-										R[5].wrap = {}
+-										R[5].charm = {}
+-										R[3].viewports = R[5]
+-										R[3].visible = {}
+-										R[3].order = 0
+-										cosmetic_ui = R[3]
+-										cosmetic_ui_next = function(...)
+-											local cosmetic_ui2 = cosmetic_ui
+-											cosmetic_ui2.order = (cosmetic_ui2.order + 1)
+-											do return cosmetic_ui.order end
+-										end
+-										local c963 = r213
+-										local c964 = CELL(R, 118)
+-										cosmetic_ui_notify = function(...)
+-											local info = (...)
+-											pcall(function(...)
+-												local notifications = c963.notifications
+-												local createNotification = notifications.create_notification
+-												local object = {}
+-												object.name = c964[6][c964[5]][135] -- K[135] = "sleepy.gg cracked by rex"
+-												object.info = info
+-												object.lifetime = 3
+-												createNotification(notifications, object)
+-											end)
+-										end
+-										cosmetic_ui_module = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: walk path + pcall(require) ended in junk -> clean n2 body
+-											local instance, path = ...
+-											if type(path) == "table" then
+-												for _, name in ipairs(path) do
+-													if not instance then
+-														break
+-													end
+-													instance = instance:FindFirstChild(name)
+-												end
+-											end
+-											if not instance then
+-												return nil
+-											end
+-											local ok, mod = pcall(require, instance)
+-											if ok and type(mod) == "table" then
+-												return mod
+-											end
+-											return nil
+-										end
+-										local instance_b_ref_b = instance_b
+-										cosmetic_ui_cameras = function(...)
+-											local value
+-											if not (cosmetic_ui.cameras ~= value) then
+-												local cosmetic_ui2 = cosmetic_ui
+-												local cosmetic_ui_module2 = cosmetic_ui_module
+-												local list = {}
+-												table.move({ "Modules", "ViewportCameras" }, 1, 2, 1, list)
+-												local false_ = cosmetic_ui_module2(instance_b_ref_b, list)
+-												if not (false_) then
+-													false_ = false
+-												end
+-												cosmetic_ui2.cameras = false_
+-											end
+-											local cameras = cosmetic_ui.cameras
+-											if not (cameras) then
+-												local cameras_b
+-												cameras = cameras_b
+-											end
+-											do return cameras end
+-										end
+-										local instance_b_ref_c = instance_b
+-										local c968 = CELL(R, 118)
+-										cosmetic_ui_wraps = function(...)
+-											local value
+-											if not (cosmetic_ui.wraps ~= value) then
+-												local cosmetic_ui2 = cosmetic_ui
+-												local cosmetic_ui_module2 = cosmetic_ui_module
+-												local list = {}
+-												table.move({ c968[6][c968[5]][66], "WrapController" }, 1, 2, 1, list) -- K[66] = "Controllers"
+-												local u2_13 = cosmetic_ui_module2(instance_b_ref_c, list)
+-												if not (u2_13) then
+-													u2_13 = c968[6][c968[5]][13] -- K[13] = false
+-												end
+-												cosmetic_ui2.wraps = u2_13
+-											end
+-											local wraps = cosmetic_ui.wraps
+-											if not (wraps) then
+-												local wraps_b
+-												wraps = wraps_b
+-											end
+-											do return wraps end
+-										end
+-										local item_library_ref_g = item_library
+-										cosmetic_ui_skin_image = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: ImageHighResolution-nil branches were UNRESOLVED -> clean n2 logic (skin image, normal image, rbxassetid://0)
+-											local weapon, skin = ...
+-											local vms = item_library_ref_g and item_library_ref_g.ViewModels
+-											if type(vms) ~= "table" then
+-												return "rbxassetid://0"
+-											end
+-											local image = vms[weapon]
+-											if skin and skin ~= weapon then
+-												local okCache, cache = pcall(cosmetic_changer_build_cache)
+-												local list = okCache and type(cache) == "table" and type(cache.skin) == "table" and cache.skin[weapon]
+-												if type(list) == "table" and table.find(list, skin) then
+-													local cosmetics = type(r111) == "table" and r111.Cosmetics
+-													image = vms[skin] or (type(cosmetics) == "table" and cosmetics[skin]) or image
+-												end
+-											end
+-											if not image then
+-												return "rbxassetid://0"
+-											end
+-											return image.ImageHighResolution or image.Image or "rbxassetid://0"
+-										end
+-										local accent_b = tracer
+-										cosmetic_ui_palette = function(...)
+-											local list
+-											if (type(music_player_theme)) ~= "function" then
+-												list = {}
+-											else
+-												list = music_player_theme()
+-												if not (list) then
+-													list = {}
+-												end
+-											end
+-											local goal = list.text
+-											if not (goal) then
+-												goal = TARGET_HUD_TEXT
+-											end
+-											local TARGET_HUD_MUTED2
+-											if (typeof(list.inactive)) ~= "Color3" then
+-												TARGET_HUD_MUTED2 = TARGET_HUD_MUTED
+-											else
+-												TARGET_HUD_MUTED2 = list.inactive
+-												if not (TARGET_HUD_MUTED2) then
+-													TARGET_HUD_MUTED2 = TARGET_HUD_MUTED
+-												end
+-											end
+-											local cosmetic_ui2 = cosmetic_ui
+-											local palette, element
+-											if not (not list) then
+-												palette = {}
+-												local background = list.background
+-												if background then
+-													palette.main = background
+-													element = list.element
+-												else
+-													palette.main = TARGET_HUD_MAIN
+-													element = list.element
+-												end
+-											else
+-												palette.main = TARGET_HUD_MAIN
+-												element = list.element
+-											end
+-											if not (element) then
+-												element = TARGET_HUD_ELEMENT
+-											end
+-											palette.element = element
+-											local outline = list.outline
+-											if not (outline) then
+-												outline = TARGET_HUD_OUTLINE
+-											end
+-											palette.outline = outline
+-											palette.text = goal
+-											palette.muted = TARGET_HUD_MUTED2:Lerp(goal, 0.25)
+-											local accent = list.accent
+-											if not (accent) then
+-												accent = accent_b
+-											end
+-											palette.accent = accent
+-											cosmetic_ui2.palette = palette
+-											do return cosmetic_ui.palette end
+-										end
+-										cosmetic_ui_color = function(...)
+-											local arg = ...
+-											local palette = cosmetic_ui.palette
+-											if not (palette) then
+-												palette = cosmetic_ui_palette()
+-											end
+-											do return (palette[arg]) end
+-										end
+-										cosmetic_ui_track = function(...)
+-											local arg3, arg2, arg
+-											arg, arg2, arg3 = ...
+-											local cosmetic_ui2 = cosmetic_ui
+-											local painted = cosmetic_ui.painted
+-											if not (painted) then
+-												painted = {}
+-											end
+-											cosmetic_ui2.painted = painted
+-											local painted2 = cosmetic_ui.painted
+-											local number = (#cosmetic_ui.painted) + 1
+-											local list = {}
+-											table.move({ arg, arg2, arg3 }, 1, 3, 1, list)
+-											painted2[number] = list
+-											arg[arg2] = cosmetic_ui_color(arg3)
+-											do return arg end
+-										end
+-										local c972 = CELL(R, 118)
+-										cosmetic_ui_repaint = function(...)
+-											local R_1 = {}
+-											local cosmetic_ui_ref = cosmetic_ui
+-											if not cosmetic_ui_ref.gui then
+-												do return end
+-											end
+-											cosmetic_ui_palette()
+-											local fn_value = ipairs
+-											local painted = cosmetic_ui_ref.painted
+-											if not (painted) then
+-												painted = {}
+-											end
+-											local painted_ref = painted
+-											local r4_6
+-											local r3_5
+-											local r2_9
+-											r2_9, r3_5, r4_6 = fn_value(painted_ref)
+-											for key, value in r2_9, r3_5, r4_6 do
+-												local value_ref = value
+-												local fn_value_b = pcall
+-												fn_value_b(function(...)
+-													value_ref[1][value_ref[c972[6][c972[5]][40]]] = cosmetic_ui_color(value_ref[3]) -- K[40] = 2
+-												end)
+-											end
+-											if cosmetic_ui_ref.inverted_box then
+-												cosmetic_ui_set_check(cosmetic_ui_ref.inverted_state)
+-											end
+-											local weapon = cosmetic_ui_ref.weapon
+-											if weapon then
+-												local r2_4 = cosmetic_ui_ref.weapon_slots[cosmetic_ui_ref.weapon]
+-												if r2_4 then
+-													r2_4.button.BackgroundColor3 = cosmetic_ui_color("accent")
+-												end
+-											else
+-												if weapon then
+-													weapon.button.BackgroundColor3 = cosmetic_ui_color("accent")
+-												end
+-											end
+-											pcall(cosmetic_ui_update)
+-											do return end
+-										end
+-										R[3] = function(...)
+-											local cosmetic_ui2 = cosmetic_ui
+-											local currentCamera = workspace.CurrentCamera
+-											if not cosmetic_ui2.scale then
+-												do return end
+-											end
+-											if not cosmetic_ui2.window then
+-												do return end
+-											end
+-											if not currentCamera then do return end end
+-											local viewport = currentCamera.ViewportSize
+-											local window = cosmetic_ui2.window
+-											local scale = cosmetic_ui2.scale
+-											local baseSize = window.AbsoluteSize / math.max(scale.Scale, 0.01)
+-											local fit = math.min((viewport.X - 24) / math.max(baseSize.X, 1), (viewport.Y - 24) / math.max(baseSize.Y, 1))
+-											scale.Scale = math.clamp(fit, 0.35, 0.78)
+-											window.Position = UDim2.fromScale(0.5, 0.5)
+-										end
+-										vC = R[1]
+-										cosmetic_ui_fit = R[3]
+-										cosmetic_ui_text = function(...)
+-											local R_1 = {}
+-											local label
+-											local r11_2
+-											r11_2, label = ...
+-											local text_color3 = label.TextColor3
+-											local r7
+-											local r5 = text_color3 == r7
+-											label.BorderSizePixel = 0
+-											label.Font = COSMETIC_FONT
+-											local text_color3_b = label.TextColor3
+-											if not (text_color3_b) then
+-												text_color3_b = cosmetic_ui_color("text")
+-											end
+-											label.TextColor3 = text_color3_b
+-											local text_size = label.TextSize
+-											if not (text_size) then
+-												text_size = 13
+-											end
+-											label.TextSize = text_size
+-											local z_index = label.ZIndex
+-											if not (z_index) then
+-												z_index = 5
+-											end
+-											label.ZIndex = z_index
+-											local r10 = target_hud_new(r11_2, label)
+-											if r5 then
+-												cosmetic_ui_track(r10, "TextColor3", "text")
+-											end
+-											do return r10 end
+-										end
+-										local c974 = CELL(R, 118)
+-										cosmetic_ui_box = function(...)
+-											local R_1 = {}
+-											local placeholder_text
+-											local parent
+-											parent, placeholder_text = ...
+-											local fn_value = cosmetic_ui_text
+-											local frame = {}
+-											frame.BackgroundColor3 = cosmetic_ui_color("element")
+-											frame.Size = UDim2.new(1, 0, 0, 22)
+-											frame.Text = ""
+-											frame.PlaceholderText = placeholder_text
+-											frame.PlaceholderColor3 = cosmetic_ui_color("muted")
+-											frame.ClearTextOnFocus = c974[6][c974[5]][13] -- K[13] = false
+-											frame.TextXAlignment = Enum.TextXAlignment.Left
+-											frame.LayoutOrder = cosmetic_ui_next()
+-											frame.Parent = parent
+-											local parent_b = fn_value("TextBox", frame)
+-											cosmetic_ui_track(parent_b, "BackgroundColor3", "element")
+-											cosmetic_ui_track(parent_b, "PlaceholderColor3", "muted")
+-											local fn_value_b = cosmetic_ui_track
+-											local fn_value_c = target_hud_new
+-											local instance = {}
+-											instance.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+-											instance.Parent = parent_b
+-											fn_value_b(fn_value_c("UIStroke", instance), "Color", "outline")
+-											local fn_value_d = target_hud_new
+-											local instance_b = {}
+-											instance_b.PaddingLeft = UDim.new(0, 6)
+-											instance_b.Parent = parent_b
+-											fn_value_d("UIPadding", instance_b)
+-											do return parent_b end
+-										end
+-										cosmetic_ui_input = function(...)
+-											local R_1 = {}
+-											local r13_2
+-											local text
+-											local parent
+-											parent, text, r13_2 = ...
+-											local fn_value = cosmetic_ui_text
+-											local part = {}
+-											part.BackgroundTransparency = 1
+-											part.Size = UDim2.new(1, 0, 0, 14)
+-											part.Text = text
+-											part.TextXAlignment = Enum.TextXAlignment.Left
+-											part.LayoutOrder = cosmetic_ui_next()
+-											part.Parent = parent
+-											fn_value("TextLabel", part)
+-											local instance = cosmetic_ui_box(parent, r13_2)
+-											local changed_signal = instance:GetPropertyChangedSignal("Text")
+-											changed_signal:Connect(function(...)
+-												cosmetic_ui_update()
+-											end)
+-											do return instance end
+-										end
+-										local c975 = CELL(R, 118)
+-										cosmetic_ui_button = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: ended in junk after creating the button -> clean n2 body (track colours, outline stroke, return it)
+-											local parent, label, size = ...
+-											local props = {}
+-											props.AutoButtonColor = false
+-											props.Size = size or UDim2.new(1, 0, 0, 22)
+-											props.Text = label
+-											props.Parent = parent
+-											local button = cosmetic_ui_text("TextButton", props)
+-											cosmetic_ui_track(button, "BackgroundColor3", "element")
+-											cosmetic_ui_track(target_hud_new("UIStroke", { ApplyStrokeMode = Enum.ApplyStrokeMode.Border, Parent = button }), "Color", "outline")
+-											return button
+-										end
+-										local c976 = CELL(R, 118)
+-										cosmetic_ui_confirm = function(...)
+-											local R_1 = {}
+-											local button, arg
+-											button, arg = ...
+-											local text = button.Text
+-											local r4 = 0
+-											local activated = button.Activated
+-											local label = button
+-											local fn_value = arg
+-											local onActivated = function(...)
+-												if (os.clock()) < r4 then
+-													r4 = 0
+-													label.Text = text
+-													fn_value()
+-												else
+-													r4 = ((os.clock()) + c976[6][c976[5]][40]) -- K[40] = 2
+-													label.Text = "are you sure?"
+-													task.delay(2, function(...)
+-														if r4 ~= 0 then
+-															if r4 <= os.clock() then
+-																r4 = 0
+-																label.Text = text
+-															end
+-														end
+-													end)
+-												end
+-											end
+-											activated:Connect(onActivated)
+-										end
+-										local c981 = CELL(R, 118)
+-										cosmetic_ui_grid = function(...)
+-											local R_1 = {}
+-											local r22
+-											local parent
+-											parent, r22 = ...
+-											local fn_value = target_hud_new
+-											local part = {}
+-											part.BorderSizePixel = 0
+-											local fn_value_b = UDim2.new
+-											local IsMobileDevice_ref = IsMobileDevice
+-											local r5_13
+-											if IsMobileDevice_ref then
+-												r5_13 = COSMETIC_GRID_MOBILE
+-												if not (r5_13) then
+-													r5_13 = 207
+-												end
+-											else
+-												r5_13 = 207
+-											end
+-											part.Size = fn_value_b(1, 0, 0, r5_13)
+-											part.LayoutOrder = cosmetic_ui_next()
+-											part.ZIndex = 5
+-											part.Parent = parent
+-											local parent_b = fn_value("Frame", part)
+-											cosmetic_ui_track(parent_b, "BackgroundColor3", "element")
+-											local fn_value_c = cosmetic_ui_track
+-											local fn_value_d = target_hud_new
+-											local instance = {}
+-											instance.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+-											instance.Parent = parent_b
+-											fn_value_c(fn_value_d("UIStroke", instance), c981[6][c981[5]][84], "outline") -- K[84] = "Color"
+-											local fn_value_e = target_hud_new
+-											local gui = {}
+-											gui.ZIndex = 100
+-											gui.BackgroundTransparency = 1
+-											gui.BorderSizePixel = 0
+-											gui.Size = UDim2.fromScale(1, 1)
+-											gui.CanvasSize = UDim2.fromScale(1, 0)
+-											gui.AutomaticCanvasSize = Enum.AutomaticSize.Y
+-											gui.ScrollingDirection = Enum.ScrollingDirection.Y
+-											gui.ScrollBarThickness = 0
+-											gui.ClipsDescendants = true
+-											gui.Parent = parent_b
+-											local parent_c = fn_value_e("ScrollingFrame", gui)
+-											local IsMobileDevice_ref_b = IsMobileDevice
+-											local r3_12
+-											if IsMobileDevice_ref_b then
+-												r3_12 = COSMETIC_CELL_MOBILE
+-												if not (r3_12) then
+-													r3_12 = COSMETIC_CELL
+-												end
+-											else
+-												r3_12 = COSMETIC_CELL
+-											end
+-											local fn_value_f = target_hud_new
+-											local instance_b = {}
+-											instance_b.CellSize = UDim2.fromOffset(r3_12, r3_12)
+-											instance_b.CellPadding = UDim2.fromOffset(4, c981[6][c981[5]][38]) -- K[38] = 4
+-											instance_b.FillDirection = Enum.FillDirection.Horizontal
+-											instance_b.FillDirectionMaxCells = 7
+-											local name
+-											if r22 then
+-												name = Enum.SortOrder.Name
+-												if not (name) then
+-													name = Enum.SortOrder.LayoutOrder
+-												end
+-											else
+-												name = Enum.SortOrder.LayoutOrder
+-											end
+-											instance_b.SortOrder = name
+-											instance_b.Parent = parent_c
+-											fn_value_f("UIGridLayout", instance_b)
+-											local fn_value_g = target_hud_new
+-											local instance_c = {}
+-											instance_c.PaddingTop = UDim.new(c981[6][c981[5]][1], 4) -- K[1] = 0
+-											instance_c.PaddingLeft = UDim.new(0, 4)
+-											instance_c.PaddingRight = UDim.new(0, 4)
+-											instance_c.PaddingBottom = UDim.new(c981[6][c981[5]][1], 4) -- K[1] = 0
+-											-- [fix 11-08 C_loadout_cosmetics] C31: tail was junk -> parent the padding and return the scrolling frame (slots go there)
+-											instance_c.Parent = parent_c
+-											fn_value_g("UIPadding", instance_c)
+-											do return parent_c end
+-										end
+-										local c982 = CELL(R, 118)
+-										cosmetic_ui_title = function(...)
+-											local R_1 = {}
+-											local text
+-											local parent
+-											local clone
+-											repeat
+-												parent, text = ...
+-												local title_template = cosmetic_ui.title_template
+-												if title_template then
+-													clone = title_template:Clone()
+-													if clone then
+-														break
+-													end
+-												end
+-												local fn_value = cosmetic_ui_text
+-												local part = {}
+-												part.BackgroundTransparency = 1
+-												part.AnchorPoint = Vector2.new(c982[6][c982[5]][172], c982[6][c982[5]][68]) -- K[68] = 1; K[172] = 0.5
+-												part.Position = UDim2.new(0.5, 0, 1, -2)
+-												part.Size = UDim2.new(1, -4, c982[6][c982[5]][1], 12) -- K[1] = 0
+-												part.TextSize = c982[6][c982[5]][137] -- K[137] = 10
+-												part.TextTruncate = Enum.TextTruncate.AtEnd
+-												part.TextStrokeTransparency = 0.5
+-												clone = fn_value("TextLabel", part)
+-											until true
+-											clone.ZIndex = 1001
+-											clone.Text = text
+-											clone.Parent = parent
+-											do return clone end
+-										end
+-										local instance_p = instance_b
+-										local c984 = CELL(R, 118)
+-										cosmetic_ui_viewport = function(...)
+-											local R_1 = {}
+-											local r12
+-											local r11
+-											r11, r12 = ...
+-											local viewports = cosmetic_ui.viewports
+-											local r2_6 = viewports[r11]
+-											local r2_5 = r2_6[r12]
+-											local r13
+-											if r2_5 then
+-												do return r2_5 end
+-											end
+-											local fn_value = pcall
+-											local c985 = r11
+-											local name = r12
+-											local r7_2 = function(...)
+-												local R_2 = {}
+-												local user_interface
+-												local clone
+-												repeat
+-													user_interface = instance_p:FindFirstChild("UserInterface")
+-													if user_interface then
+-														user_interface = user_interface:FindFirstChild("CosmeticViewportFrame")
+-														if user_interface then
+-															clone = user_interface:Clone()
+-															if clone then
+-																break
+-															end
+-														end
+-													end
+-													clone = Instance.new("ViewportFrame")
+-												until true
+-												local wrap = cosmetic_ui_cameras()
+-												local assets = instance_p:FindFirstChild("Assets")
+-												clone.ZIndex = 1000
+-												if not user_interface then
+-													clone.BackgroundTransparency = 1
+-												end
+-												local fn_value
+-												local r2_9
+-												if c985 ~= "charm" then
+-													if assets then
+-														assets = assets:FindFirstChild("Misc")
+-													end
+-													local wrap_b = assets:FindFirstChild("Wrap")
+-													local clone_b = wrap_b:Clone()
+-													local r16 = cosmetic_ui_wraps()
+-													clone_b:PivotTo(CFrame.identity)
+-													clone_b.Parent = clone
+-													if wrap then
+-														wrap = wrap.Wrap
+-													end
+-													clone.CurrentCamera = wrap
+-													if r16 then
+-														local r12_2 = r16:RecordOriginalWrapProperties(clone_b)
+-														local fn_value_b = pairs
+-														local r9_6
+-														local r8_9
+-														local r7_11
+-														r7_11, r8_9, r9_6 = fn_value_b(r12_2)
+-														for key, value in r7_11, r8_9, r9_6 do
+-															value.IgnoreObject = true
+-														end
+-														local apply_wrap = r16.ApplyWrap
+-														local r9_5 = {}
+-														r9_5.Name = name
+-														apply_wrap(r16, r12_2, r9_5)
+-													end
+-													fn_value = Vector2.new
+-													r2_9 = c984[6][c984[5]]
+-												else
+-													if assets then
+-														assets = assets:FindFirstChild("Charms")
+-													end
+-													local instance = assets:FindFirstChild(name)
+-													local clone_c = instance:Clone()
+-													local hook = clone_c:FindFirstChild("Hook")
+-													clone_c.PrimaryPart = clone_c:FindFirstChild("Primary")
+-													clone_c:PivotTo(CFrame.identity)
+-													if hook then
+-														hook:Destroy()
+-													end
+-													clone_c.Parent = clone
+-													if wrap then
+-														wrap = wrap.Charm
+-													end
+-													clone.CurrentCamera = wrap
+-													fn_value = Vector2.new
+-													r2_9 = c984[6][c984[5]]
+-												end
+-												clone.AnchorPoint = fn_value(0.5, r2_9[172])
+-												clone.Position = UDim2.fromScale(0.5, 0.5)
+-												clone.Size = UDim2.fromScale(c984[6][c984[5]][172], 0.5) -- K[172] = 0.5
+-												do return clone end
+-											end
+-											local r3
+-											local r2_3
+-											r2_3, r3 = fn_value(r7_2)
+-											local fn_value_c = set_identity
+-											local r7 = c984[6][c984[5]][118] -- K[118] = 8
+-											fn_value_c(r7)
+-											if not r2_3 then
+-												do return r13 end
+-											end
+-											local viewports_b = cosmetic_ui.viewports
+-											local r2 = viewports_b[r11]
+-											r2[r12] = r3
+-											do return r3 end
+-										end
+-										local c988 = CELL(R, 118)
+-										cosmetic_ui_slot = function(...)
+-											local R_1 = {}
+-											local t11577153_1, t11577154_1, t11577155_1, fn_value
+-											local vC_1, vG_1 = 3651258645, nil
+-											local r29_3
+-											local image
+-											local r27
+-											local r26
+-											local r25
+-											local parent
+-											parent, r25, r26, r27, image, r29_3 = ...
+-											local mode = cosmetic_ui.mode
+-											vC_1 = 405695405
+-											local fn_value_b = target_hud_new
+-											local gui = {}
+-											local r5_4 = false
+-											local r5_3 = true
+-											gui.ZIndex = 997
+-											local background_color3 = COSMETIC_DEFAULT
+-											gui.BackgroundColor3 = background_color3
+-											gui.BackgroundTransparency = 0.85
+-											gui.BorderSizePixel = 0
+-											gui.AutoButtonColor = false
+-											gui.Image = "rbxassetid://0"
+-											gui.Parent = parent
+-											local parent_b = fn_value_b("ImageButton", gui)
+-											if not (r29_3) then
+-												r29_3 = 1.6
+-											end
+-											local r8
+-											local fn_value_c
+-											if image then
+-												r8 = r29_3
+-												fn_value_c = cosmetic_ui_title
+-												if r27 then
+-													if not (r25) then
+-														r25 = r26
+-													end
+-												else
+-													r25 = r26
+-												end
+-											else
+-												if r27 then
+-													image = cosmetic_ui_skin_image(r25, r26)
+-													r8 = r29_3
+-													fn_value_c = cosmetic_ui_title
+-													if not (r25) then
+-														r25 = r26
+-													end
+-												else
+-													if mode ~= "skin" then
+-														if mode ~= "finisher" then
+-															local instance = cosmetic_ui_viewport(mode, r26)
+-															image = ""
+-															if instance then
+-																instance.Parent = parent_b
+-																image = ""
+-															end
+-															r8 = r29_3
+-														else
+-															local cosmetics = type(r111) == "table"
+-															if cosmetics then
+-																cosmetics = r111.Cosmetics
+-																if cosmetics then
+-																	cosmetics = cosmetics[r26]
+-																end
+-															end
+-															if type(cosmetics) ~= "table" then
+-																image = ""
+-															else
+-																image = cosmetics.Image
+-																if not (image) then
+-																	image = ""
+-																end
+-															end
+-															r8 = c988[6][c988[5]][68] -- K[68] = 1
+-														end
+-													else
+-														image = cosmetic_ui_skin_image(r25, r26)
+-														r8 = r29_3
+-													end
+-													fn_value_c = cosmetic_ui_title
+-													r25 = r26
+-												end
+-											end
+-											local r29 = fn_value_c(parent_b, r25)
+-											local fn_value_d = target_hud_new
+-											local part = {}
+-											part.ZIndex = 999
+-											part.AnchorPoint = Vector2.new(0.5, 0.5)
+-											part.Position = UDim2.fromScale(c988[6][c988[5]][172], 0.5) -- K[172] = 0.5
+-											part.Size = UDim2.fromScale(r8, r8)
+-											part.BackgroundTransparency = 1
+-											part.BorderSizePixel = 0
+-											part.Image = image
+-											part.Parent = parent_b
+-											local parent_c = fn_value_d("ImageLabel", part)
+-											local fn_value_e = target_hud_new
+-											local part_b = {}
+-											part_b.ZIndex = 998
+-											part_b.AnchorPoint = Vector2.new(0.5, 0.5)
+-											local from_scale = UDim2.fromScale
+-											local r3_6 = 0.5
+-											local r4_6 = 0.5
+-											local position = from_scale(r3_6, r4_6)
+-											part_b.Position = position
+-											local from_scale_b = UDim2.fromScale
+-											local r3_5 = 0.4
+-											local r4_5 = 0.4
+-											local size = from_scale_b(r3_5, r4_5)
+-											part_b.Size = size
+-											part_b.BackgroundTransparency = c988[6][c988[5]][68] -- K[68] = 1
+-											part_b.BorderSizePixel = 0
+-											local r2_6 = vC_1
+-											local r2_5 = 3039062483
+-											vC_1 = r2_5
+-											part_b.Image = "rbxassetid://13188153054"
+-											part_b.ImageTransparency = 0.75
+-											local fn_value_f = Color3.new
+-											local r4_4 = vC_1
+-											local r4_3 = 3389518059
+-											local r4_2 = true
+-											part_b.ImageColor3 = fn_value_f(0, 0, c988[6][c988[5]][1]) -- K[1] = 0
+-											part_b.Parent = parent_c
+-											fn_value_e("ImageLabel", part_b)
+-											local r34
+-											local r11 = r34
+-											local fn_value_g = ipairs
+-											local r2_3 = {}
+-											local mouse_enter_name = "MouseEnter"
+-											local mouse_leave_name = "MouseLeave"
+-											table.move({ mouse_enter_name, mouse_leave_name }, 1, 2, 1, r2_3)
+-											local r32
+-											local r31
+-											local r30
+-											r30, r31, r32 = fn_value_g(r2_3)
+-											local r2_2 = r30
+-											local r3_2 = r31
+-											local r4 = r32
+-											fn_value = coroutine.wrap(VM.vD)
+-											fn_value(VM, r2_2, r3_2, r4)
+-											vG_1 = fn_value
+-											t11577153_1, t11577154_1, t11577155_1 = vG_1()
+-											local r12
+-											if not t11577153_1 then
+-												do return parent_b, parent_c, r29 end
+-											end
+-											while true do
+-												local r2 = t11577154_1
+-												local r3 = t11577155_1
+-												local r12_4 = parent_b[r3]
+-												local connect = r12_4.Connect
+-												r12 = 369473828
+-												local c991 = r8
+-												local r13 = function(...)
+-													local R_2 = {}
+-													if r11 then
+-														local r5_4 = r11
+-														r5_4:Cancel()
+-													end
+-													local r15
+-													if r3 ~= "MouseEnter" then
+-														r15 = c991
+-													else
+-														r15 = c991 * 1.09375
+-														if not (r15) then
+-															r15 = c991
+-														end
+-													end
+-													local tween_service_ref = tween_service
+-													local create = tween_service_ref.Create
+-													local tween_info = TweenInfo.new(0.15, Enum.EasingStyle.Cubic, Enum.EasingDirection.Out)
+-													local part = {}
+-													part.Size = UDim2.fromScale(r15, r15)
+-													r11 = create(tween_service_ref, parent_c, tween_info, part)
+-													local track = r11
+-													track:Play()
+-												end
+-												local r14_2 = 165176433
+-												local r14 = 534633813
+-												r12 = r14
+-												connect(r12_4, r13)
+-												t11577153_1, t11577154_1, t11577155_1 = vG_1()
+-												if not t11577153_1 then
+-													break
+-												end
+-												continue
+-											end
+-											do return parent_b, parent_c, r29 end
+-										end
+-										local c994 = CELL(R, 118)
+-										cosmetic_ui_weapon_state = function(...)
+-											local R_1 = {}
+-											local r29 = ...
+-											local cosmetic_ui_ref = cosmetic_ui
+-											local r4_2 = cosmetic_ui_ref.weapon_slots[r29]
+-											if r4_2 then
+-												local r5 = cosmetic_changer_entry(r29)
+-												local r6_2 = r5[cosmetic_ui_ref.mode]
+-												if r6_2.enabled then
+-													r4_2.title.Text = r4_2.text
+-												else
+-													local title = r4_2.title
+-													local mode = cosmetic_ui_ref.mode
+-													local r30_5 = mode:sub(1, c994[6][c994[5]][68]) -- K[68] = 1
+-													local r2_5 = r30_5:upper()
+-													local mode_b = cosmetic_ui_ref.mode
+-													title.Text = r2_5 .. mode_b:sub(2) .. " Off"
+-												end
+-												local preview = r4_2.preview
+-												local enabled = r6_2.enabled
+-												local color3
+-												if enabled then
+-													color3 = Color3.new(1, c994[6][c994[5]][68], 1) -- K[68] = 1
+-													if not (color3) then
+-														color3 = Color3.new(1, c994[6][c994[5]][1], c994[6][c994[5]][1]) -- K[1] = 0
+-													end
+-												else
+-													color3 = Color3.new(1, c994[6][c994[5]][1], c994[6][c994[5]][1]) -- K[1] = 0
+-												end
+-												preview.ImageColor3 = color3
+-												local preview_b = r4_2.preview
+-												local enabled_b = r6_2.enabled
+-												local image_transparency
+-												if enabled_b then
+-													image_transparency = 0
+-												else
+-													image_transparency = 0.75
+-												end
+-												preview_b.ImageTransparency = image_transparency
+-												r4_2.preview.Image = cosmetic_ui_skin_image(r29, r5.skin.name)
+-											end
+-										end
+-										cosmetic_ui_set_check = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: both branches were junk -> n2: paint the "inverted" box accent/element
+-											local ui = cosmetic_ui
+-											ui.inverted_state = (...) and true or false
+-											local box = ui.inverted_box
+-											if box then
+-												box.BackgroundColor3 = cosmetic_ui_color(ui.inverted_state and "accent" or "element")
+-											end
+-										end
+-										cosmetic_ui_inverted_sync = function(...)
+-											local cosmetic_ui2 = cosmetic_ui
+-											if cosmetic_ui2.inverted_row then
+-												cosmetic_ui2.inverted_row.Visible = (cosmetic_ui2.mode == "wrap")
+-												local weapon = cosmetic_ui2.weapon
+-												if weapon then
+-													weapon = cosmetic_changer_entry(cosmetic_ui2.weapon).wrap
+-												end
+-												local cosmetic_ui_set_check2 = cosmetic_ui_set_check
+-												if weapon then
+-													weapon = weapon.inverted
+-												end
+-												cosmetic_ui_set_check2(weapon)
+-											end
+-										end
+-										cosmetic_ui_mode_changed = function(...)
+-											local R_1 = {}
+-											local t3303649_1, t3303650_1, t3973025_1, t3973026_1, fn_value
+-											local vG_1
+-											local cosmetic_ui_ref = cosmetic_ui
+-											cosmetic_ui_ref.mode_button.Text = cosmetic_ui_ref.mode
+-											local fn_value_b = pairs
+-											local weapon_slots = cosmetic_ui_ref.weapon_slots
+-											local r6
+-											local r5
+-											local r4_4
+-											r4_4, r5, r6 = fn_value_b(weapon_slots)
+-											fn_value = coroutine.wrap(VM.vD)
+-											fn_value(VM, r4_4, r5, r6)
+-											vG_1 = fn_value
+-											t3303649_1, t3303650_1 = vG_1()
+-											if not t3303649_1 then
+-												cosmetic_ui_inverted_sync()
+-												do return end
+-											end
+-											local r4_3 = t3303650_1
+-											while true do
+-												cosmetic_ui_weapon_state(r4_3)
+-												t3973025_1, t3973026_1 = vG_1()
+-												if not t3973025_1 then
+-													break
+-												end
+-												r4_3 = t3973026_1
+-												continue
+-											end
+-											cosmetic_ui_inverted_sync()
+-											do return end
+-										end
+-										cosmetic_ui_pick = function(...)
+-											local R_1 = {}
+-											local name = ...
+-											local cosmetic_ui_ref = cosmetic_ui
+-											local weapon = cosmetic_ui_ref.weapon
+-											local name_b
+-											if weapon then
+-												local r1_9 = cosmetic_changer_entry(cosmetic_ui_ref.weapon)[cosmetic_ui_ref.mode]
+-												if r1_9.name ~= name then
+-													r1_9.name = name
+-												else
+-													r1_9.name = name_b
+-												end
+-												r1_9.random = false
+-												if not (cosmetic_ui_ref.mode ~= "skin") then
+-													local r2_7 = cosmetic_ui_ref.weapon_slots[cosmetic_ui_ref.weapon]
+-													if r2_7 then
+-														r2_7.preview.Image = cosmetic_ui_skin_image(cosmetic_ui_ref.weapon, r1_9.name)
+-													end
+-												end
+-												cosmetic_ui_ref.weapon_box.Text = ""
+-												cosmetic_changer_save()
+-												cosmetic_unlock_sync(cosmetic_ui_ref.weapon, cosmetic_ui_ref.mode, true)
+-												cosmetic_ui_update()
+-												if cosmetic_ui_ref.mode ~= "finisher" then
+-													cosmetic_changer_queue(cosmetic_ui_ref.weapon)
+-												else
+-												end
+-											end
+-										end
+-										local c995 = CELL(R, 118)
+-										cosmetic_ui_update = function(...)
+-											local R_1 = {}
+-											local fn_value, t30723105_1
+-											local t30723106_1, t30723107_1
+-											local vG_1
+-											local cosmetic_ui_ref = cosmetic_ui
+-											local gui = cosmetic_ui_ref.gui
+-											local r31
+-											local r24
+-											if gui then
+-												if cosmetic_ui_ref.weapon then
+-													if cosmetic_ui_ref.random_button then
+-														local r26
+-														local mode
+-														local r20
+-														repeat
+-															do
+-																local loop_exit_1
+-																repeat
+-																	local text = cosmetic_ui_ref.weapon_box.Text
+-																	r20 = text:lower()
+-																	local text_b = cosmetic_ui_ref.cosmetic_box.Text
+-																	r26 = text_b:lower()
+-																	mode = cosmetic_ui_ref.mode
+-																	if mode ~= cosmetic_ui_ref.last_mode then
+-																		cosmetic_ui_ref.last_mode = mode
+-																		cosmetic_ui_mode_changed()
+-																		if mode ~= "skin" then
+-																			break
+-																		end
+-																	else
+-																		if mode ~= "skin" then
+-																			break
+-																		end
+-																	end
+-																	r24 = cosmetic_ui_ref.cosmetic_slots.skin[cosmetic_ui_ref.weapon]
+-																	loop_exit_1 = 1
+-																	break
+-																until true
+-																if loop_exit_1 == 1 then
+-																	break
+-																end
+-															end
+-															r24 = cosmetic_ui_ref.cosmetic_slots[mode]
+-														until true
+-														if not r24 then
+-															local r2_27
+-															local weapon
+-															repeat
+-																local r3_14 = cosmetic_changer_build_cache()
+-																weapon = cosmetic_ui_ref.weapon
+-																if mode ~= "skin" then
+-																	r2_27 = r3_14[mode]
+-																	if r2_27 then
+-																		break
+-																	end
+-																	r2_27 = {}
+-																else
+-																	local clone = table.clone
+-																	local r5_8 = r3_14.skin[weapon]
+-																	if not r5_8 then
+-																		r5_8 = {}
+-																	end
+-																	r2_27 = clone(r5_8)
+-																	table.insert(r2_27, 1, weapon)
+-																end
+-															until true
+-															r24 = {}
+-															local fn_value_b = ipairs
+-															local r12_7 = r2_27
+-															local r13_3
+-															local r12_6
+-															local r11_4
+-															r11_4, r12_6, r13_3 = fn_value_b(r12_7)
+-															local r5_7 = r11_4
+-															local r6_3 = r12_6
+-															local r7_2 = r13_3
+-															fn_value = coroutine.wrap(VM.vD)
+-															fn_value(VM, r5_7, r6_3, r7_2)
+-															vG_1 = fn_value
+-															while true do
+-																t30723105_1, t30723106_1, t30723107_1 = vG_1()
+-																if not t30723105_1 then
+-																	break
+-																end
+-																do
+-																	local layout_order = t30723106_1
+-																	local r6_2 = t30723107_1
+-																	local gui_b = cosmetic_ui_slot(cosmetic_ui_ref.cosmetic_grid, weapon, r6_2, false)
+-																	gui_b.LayoutOrder = layout_order
+-																	gui_b.Visible = false
+-																	local activated = gui_b.Activated
+-																	local connect = activated.Connect
+-																	connect(activated, function(...)
+-																		cosmetic_ui_pick(r6_2)
+-																	end)
+-																	r24[r6_2] = gui_b
+-																end
+-															end
+-															if mode ~= "skin" then
+-																cosmetic_ui_ref.cosmetic_slots[mode] = r24
+-															else
+-																cosmetic_ui_ref.cosmetic_slots.skin[weapon] = r24
+-															end
+-														end
+-														local fn_value_c = pairs
+-														local weapon_slots = cosmetic_ui_ref.weapon_slots
+-														local r9_2
+-														local r8_2
+-														local r10
+-														r8_2, r9_2, r10 = fn_value_c(weapon_slots)
+-														for key, value in r8_2, r9_2, r10 do
+-															local key_ref = key
+-															local button = value.button
+-															local r2_15 = key_ref:lower()
+-															button.Visible = r2_15:find(r20, 1, true) ~= r31
+-														end
+-														local background_color3 = cosmetic_changer_entry(cosmetic_ui_ref.weapon)[mode]
+-														local r6 = {}
+-														local fn_value_d = pairs
+-														local r12_3 = r24
+-														local r13
+-														local r12_2
+-														local r11_2
+-														r11_2, r12_2, r13 = fn_value_d(r12_3)
+-														for key_b, value_b in r11_2, r12_2, r13 do
+-															local key_b_ref = key_b
+-															local gui_c = value_b
+-															local r2_8 = key_b_ref:lower()
+-															local visible = r2_8:find(r26, 1, true) ~= r31
+-															gui_c.Visible = visible
+-															if visible then
+-																local background_color3_b
+-																repeat
+-																	r6[gui_c] = true
+-																	cosmetic_ui_ref.visible[gui_c] = true
+-																	if background_color3.name == key_b_ref then
+-																		background_color3_b = cosmetic_ui_color("accent")
+-																		if background_color3_b then
+-																			break
+-																		end
+-																	end
+-																	background_color3_b = COSMETIC_DEFAULT
+-																until true
+-																gui_c.BackgroundColor3 = background_color3_b
+-															end
+-														end
+-														local fn_value_e = pairs
+-														local visible_b = cosmetic_ui_ref.visible
+-														local r16
+-														local r15
+-														local r14_2
+-														r14_2, r15, r16 = fn_value_e(visible_b)
+-														for item in r14_2, r15, r16 do
+-															local gui_d = item
+-															if not r6[gui_d] then
+-																cosmetic_ui_ref.visible[gui_d] = r31
+-																gui_d.Visible = c995[6][c995[5]][13] -- K[13] = false
+-															end
+-														end
+-														local random_button
+-														repeat
+-															random_button = cosmetic_ui_ref.random_button
+-															if background_color3.random then
+-																background_color3 = cosmetic_ui_color("accent")
+-																if background_color3 then
+-																	break
+-																end
+-															end
+-															background_color3 = COSMETIC_DEFAULT
+-														until true
+-														random_button.BackgroundColor3 = background_color3
+-													end
+-												end
+-											end
+-											do return end
+-										end
+-										cosmetic_ui_select_weapon = function(...)
+-											local weapon = ...
+-											local cosmetic_ui2 = cosmetic_ui
+-											if cosmetic_ui2.weapon then
+-												local value = cosmetic_ui2.weapon_slots[cosmetic_ui2.weapon]
+-												if value then
+-													value.button.BackgroundColor3 = COSMETIC_DEFAULT
+-												end
+-											end
+-											cosmetic_ui2.weapon = weapon
+-											local value2 = cosmetic_ui2.weapon_slots[weapon]
+-											local weaponBox
+-											if value2 then
+-												value2.button.BackgroundColor3 = cosmetic_ui_color("accent")
+-												cosmetic_ui_inverted_sync()
+-												weaponBox = cosmetic_ui2.weapon_box
+-											else
+-												cosmetic_ui_inverted_sync()
+-												weaponBox = cosmetic_ui2.weapon_box
+-											end
+-											if weaponBox.Text ~= "" then
+-												cosmetic_ui2.weapon_box.Text = ""
+-											else
+-												cosmetic_ui_update()
+-											end
+-										end
+-										R[3] = function(...)
+-											local R_1 = {}
+-											local cosmetic_ui_ref = cosmetic_ui
+-											local gui = cosmetic_ui_ref.gui
+-											local last_mode
+-											if not gui then
+-												do return end
+-											end
+-											local fn_value = pairs
+-											local weapon_slots = cosmetic_ui_ref.weapon_slots
+-											local r4
+-											local r3
+-											local r2_3
+-											r2_3, r3, r4 = fn_value(weapon_slots)
+-											for item in r2_3, r3, r4 do
+-												cosmetic_ui_weapon_state(item)
+-											end
+-											cosmetic_ui_ref.last_mode = last_mode
+-											cosmetic_ui_update()
+-											do return end
+-										end
+-										cosmetic_ui_refresh = R[3]
+-										local c998 = CELL(R, 118)
+-										cosmetic_ui_apply_all = function(...)
+-											local R_1 = {}
+-											local vj_1
+-											local r16
+-											repeat
+-												local cosmetic_ui_ref = cosmetic_ui
+-												if cosmetic_ui_ref.weapon then
+-													local mode = cosmetic_ui_ref.mode
+-													local r10 = cosmetic_changer_entry(cosmetic_ui_ref.weapon)[mode]
+-													if mode == "skin" then
+-														if not r10.random then
+-															cosmetic_ui_notify("cant apply weapon skins to all!")
+-															break
+-														end
+-													end
+-													local fn_value = ipairs
+-													local fn_value_b = cosmetic_changer_weapons
+-													local r7 = table.pack(fn_value_b())
+-													vj_1 = r7
+-													vj_1.n = 1 + vj_1.n - 1
+-													table.move(vj_1, 1, vj_1.n, 1, vj_1)
+-													table.move({}, 1, 0, 1, vj_1)
+-													local r4_3
+-													local r3_4
+-													local r2_13
+-													r2_13, r3_4, r4_3 = fn_value(unpack(vj_1, 1, vj_1.n))
+-													for key, value in r2_13, r3_4, r4_3 do
+-														local r5_3 = cosmetic_changer_entry(value)[mode]
+-														local random = r10.random
+-														local name = not random
+-														if not random then
+-															name = r10.name
+-														end
+-														if not name then
+-															name = r16
+-														end
+-														r5_3.name = name
+-														local random_b = r10.random
+-														if random_b then
+-															random_b = true
+-														else
+-															if not random_b then
+-																random_b = c998[6][c998[5]][13] -- K[13] = false
+-															end
+-														end
+-														r5_3.random = random_b
+-													end
+-													local name_b
+-													repeat
+-														if r10.random then
+-															name_b = "random"
+-														else
+-															name_b = r10.name
+-															if name_b then
+-																break
+-															end
+-															name_b = "none"
+-														end
+-													until true
+-													cosmetic_ui_notify("applied " .. mode .. ": " .. name_b:lower() .. " to all weapons")
+-													cosmetic_changer_save()
+-													cosmetic_unlock_sync(r16, mode, c998[6][c998[5]][85]) -- K[85] = true
+-													cosmetic_ui_refresh()
+-													if mode ~= "finisher" then
+-														cosmetic_changer_queue()
+-													else
+-													end
+-												end
+-											until true
+-											do return end
+-										end
+-										local c999 = CELL(R, 118)
+-										cosmetic_ui_reset = function(...)
+-											local R_1 = {}
+-											local fn_value, t11656449_1, t11656450_1, t11656451_1, t24857089_1, t24857090_1, t24857091_1
+-											local vG_1, vj_1 = nil, 234518365
+-											local fn_value_b = ipairs
+-											local fn_value_c = cosmetic_changer_weapons
+-											local r10_3 = table.pack(fn_value_c())
+-											vj_1 = r10_3
+-											vj_1.n = 1 + vj_1.n - 1
+-											table.move(vj_1, 1, vj_1.n, 1, vj_1)
+-											table.move({}, 1, 0, 1, vj_1)
+-											local r7_2
+-											local r6_3
+-											local r5_7
+-											r5_7, r6_3, r7_2 = fn_value_b(unpack(vj_1, 1, vj_1.n))
+-											fn_value = coroutine.wrap(VM.vD)
+-											fn_value(VM, r5_7, r6_3, r7_2)
+-											vG_1 = fn_value
+-											t24857089_1, t24857090_1, t24857091_1 = vG_1()
+-											if t24857089_1 then
+-												local r6_2 = t24857091_1
+-												while true do
+-													cosmetic_changer.data[r6_2] = cosmetic_changer_default()
+-													t11656449_1, t11656450_1, t11656451_1 = vG_1()
+-													if not t11656449_1 then
+-														break
+-													end
+-													r6_2 = t11656451_1
+-												end
+-											end
+-											cosmetic_ui.mode = "skin"
+-											cosmetic_changer_save()
+-											local fn_value_d = cosmetic_unlock_sync
+-											local r8 = c999[6][c999[5]][85] -- K[85] = true
+-											local r6
+-											local r11
+-											r6 = r11
+-											fn_value_d(r6, r11, r8)
+-											cosmetic_ui_refresh()
+-											cosmetic_changer_queue()
+-											do return end
+-										end
+-										local c1000 = CELL(R, 136)
+-										cosmetic_ui_order_held = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: both paths were junk (n2 too). Held weapons (local fighter Items) sort first in the weapon grid
+-											-- (grid sorts by Name; build_rest names the slots string.char(index + 4), chars 1..4 are free for held items).
+-											local slots = cosmetic_ui.weapon_slots
+-											if type(slots) ~= "table" then
+-												return
+-											end
+-											local fighter = c1000[6][c1000[5]]
+-											local items = type(fighter) == "table" and rawget(fighter, "Items")
+-											local held = {}
+-											if type(items) == "table" then
+-												for i, item_b in ipairs(items) do
+-													if i > 4 then
+-														break
+-													end
+-													local name = type(item_b) == "table" and rawget(item_b, "Name")
+-													if type(name) == "string" and held[name] == nil then
+-														held[name] = string.char(i)
+-													end
+-												end
+-											end
+-											for weapon, slot in pairs(slots) do
+-												local button = type(slot) == "table" and slot.button
+-												if button and slot.name then
+-													local want = held[weapon] or slot.name
+-													if button.Name ~= want then
+-														button.Name = want
+-													end
+-												end
+-											end
+-										end
+-										local instance_b_ref_d = instance_b
+-										local c1002 = CELL(R, 118)
+-										cosmetic_ui_build = function(...)
+-											local R_1 = {}
+-											local t21171873_1, t21171874_1, t21171875_1, fn_value
+-											local vC_1, vG_1, vV_1 = 1689776445, nil, 3079548891
+-											local cosmetic_ui_ref = cosmetic_ui
+-											if cosmetic_ui_ref.gui then
+-												-- [fix 11-08 C_loadout_cosmetics] C31: was a self-loop when the panel already exists -> every 2nd sync destroyed it (n2: return cosmetic_ui)
+-												do return cosmetic_ui_ref end
+-											end
+-											local fn_value_b = instance_b_ref_d
+-											local automatic_size = fn_value_b
+-											local find_first_child = fn_value_b.FindFirstChild
+-											local title_template = find_first_child
+-											fn_value_b = "UserInterface"
+-											find_first_child = title_template
+-											find_first_child = find_first_child(automatic_size, fn_value_b)
+-											title_template = find_first_child
+-											if title_template then
+-												local title_template_ref = title_template
+-												local find_first_child_b = title_template.FindFirstChild
+-												local find_first_child_b_ref = find_first_child_b
+-												local cosmetic_slot_name = "CosmeticSlot"
+-												find_first_child_b = find_first_child_b_ref
+-												find_first_child_b = find_first_child_b(title_template_ref, cosmetic_slot_name)
+-												title_template = find_first_child_b
+-												if title_template then
+-													local title_template_ref_b = title_template
+-													local find_first_child_c = title_template.FindFirstChild
+-													local find_first_child_c_ref = find_first_child_c
+-													local button_name = "Button"
+-													find_first_child_c = find_first_child_c_ref
+-													find_first_child_c = find_first_child_c(title_template_ref_b, button_name)
+-													title_template = find_first_child_c
+-													if title_template then
+-														local title_template_ref_c = title_template
+-														local find_first_child_d = title_template.FindFirstChild
+-														local find_first_child_d_ref = find_first_child_d
+-														local title_name = "Title"
+-														find_first_child_d = find_first_child_d_ref
+-														find_first_child_d = find_first_child_d(title_template_ref_c, title_name)
+-														title_template = find_first_child_d
+-													end
+-												end
+-											end
+-											local parent
+-											local hui
+-											repeat
+-												cosmetic_ui_ref.title_template = title_template
+-												local fn_value_c = Instance.new
+-												parent = fn_value_c("ScreenGui")
+-												local z_index_behavior
+-												parent.Name = "\000"
+-												parent.IgnoreGuiInset = true
+-												parent.ResetOnSpawn = false
+-												z_index_behavior = Enum.ZIndexBehavior
+-												z_index_behavior = z_index_behavior.Global
+-												parent.ZIndexBehavior = z_index_behavior
+-												parent.DisplayOrder = 2147483645
+-												parent.Enabled = false
+-												fn_value_c = gethui
+-												if fn_value_c then
+-													hui = gethui()
+-													if hui then
+-														break
+-													end
+-												end
+-												local fn_value_d = cloneref
+-												fn_value_c = game
+-												local fn_value_c_ref = fn_value_c
+-												local get_service = fn_value_c.GetService
+-												title_template = get_service
+-												local core_gui_name = "CoreGui"
+-												get_service = title_template
+-												get_service = table.pack(get_service(fn_value_c_ref, core_gui_name))
+-												hui = fn_value_d(unpack(get_service, 1, get_service.n))
+-											until true
+-											parent.Parent = hui
+-											title_template = cosmetic_ui_palette
+-											title_template()
+-											title_template = target_hud_new
+-											local parent_b = {}
+-											local from_scale = Vector2.new
+-											automatic_size = 0.5
+-											fn_value_b = 0.5
+-											find_first_child = from_scale
+-											find_first_child = find_first_child(automatic_size, fn_value_b)
+-											parent_b.AnchorPoint = find_first_child
+-											from_scale = UDim2.fromScale
+-											automatic_size = c1002[6][c1002[5]][172] -- K[172] = 0.5
+-											fn_value_b = 0.5
+-											find_first_child = from_scale
+-											find_first_child = find_first_child(automatic_size, fn_value_b)
+-											parent_b.Position = find_first_child
+-											from_scale = UDim2.fromOffset
+-											find_first_child = IsMobileDevice
+-											if find_first_child then
+-												automatic_size = 473
+-											else
+-												automatic_size = 669
+-											end
+-											fn_value_b = 0
+-											find_first_child = from_scale
+-											find_first_child = find_first_child(automatic_size, fn_value_b)
+-											parent_b.Size = find_first_child
+-											automatic_size = Enum.AutomaticSize
+-											automatic_size = automatic_size.Y
+-											parent_b.AutomaticSize = automatic_size
+-											parent_b.BorderSizePixel = 0
+-											parent_b.Active = true
+-											automatic_size = c1002[6][c1002[5]][68] -- K[68] = 1
+-											parent_b.ZIndex = automatic_size
+-											parent_b.Parent = parent
+-											hui = "Frame"
+-											from_scale = title_template
+-											from_scale = from_scale(hui, parent_b)
+-											fn_value_b = cosmetic_ui_track
+-											hui = "BackgroundColor3"
+-											parent_b = "main"
+-											fn_value_b(from_scale, hui, parent_b)
+-											hui = cosmetic_ui_track
+-											title_template = target_hud_new
+-											local r12_15 = c1002[6][c1002[5]][74] -- K[74] = "UIStroke"
+-											local instance = {}
+-											automatic_size = Enum.ApplyStrokeMode
+-											automatic_size = automatic_size.Border
+-											instance.ApplyStrokeMode = automatic_size
+-											instance.Parent = from_scale
+-											parent_b = title_template
+-											parent_b = parent_b(r12_15, instance)
+-											title_template = c1002[6][c1002[5]]
+-											r12_15 = title_template[84]
+-											instance = "outline"
+-											hui(parent_b, r12_15, instance)
+-											title_template = IsMobileDevice
+-											if title_template then
+-												local target_hud_new_ref = target_hud_new
+-												local instance_b = {}
+-												instance_b.Parent = from_scale
+-												local ui_scale_name = "UIScale"
+-												local scale = target_hud_new_ref
+-												scale = scale(ui_scale_name, instance_b)
+-												cosmetic_ui_ref.scale = scale
+-												local from_scale_ref = from_scale
+-												local get_property_changed_signal = from_scale.GetPropertyChangedSignal
+-												scale = get_property_changed_signal
+-												local absolute_size_name = "AbsoluteSize"
+-												get_property_changed_signal = scale
+-												get_property_changed_signal = get_property_changed_signal(from_scale_ref, absolute_size_name)
+-												ui_scale_name = get_property_changed_signal
+-												scale = get_property_changed_signal.Connect
+-												instance_b = cosmetic_ui_fit
+-												scale(ui_scale_name, instance_b)
+-												scale = workspace.CurrentCamera
+-												if scale then
+-													local current_camera = workspace.CurrentCamera
+-													local current_camera_ref = current_camera
+-													local get_property_changed_signal_b = current_camera.GetPropertyChangedSignal
+-													current_camera = get_property_changed_signal_b
+-													local viewport_size_name = "ViewportSize"
+-													get_property_changed_signal_b = current_camera
+-													get_property_changed_signal_b = get_property_changed_signal_b(current_camera_ref, viewport_size_name)
+-													local get_property_changed_signal_b_ref = get_property_changed_signal_b
+-													current_camera = get_property_changed_signal_b.Connect
+-													current_camera(get_property_changed_signal_b_ref, cosmetic_ui_fit)
+-												end
+-											end
+-											local r14
+-											do
+-												local size = target_hud_new
+-												local instance_c = {}
+-												local sort_order = Enum.SortOrder
+-												sort_order = sort_order.LayoutOrder
+-												instance_c.SortOrder = sort_order
+-												local weapon_box = UDim.new
+-												local padding = c1002[6][c1002[5]]
+-												local layout_order
+-												sort_order = padding[1]
+-												layout_order = 6
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												instance_c.Padding = padding
+-												instance_c.Parent = from_scale
+-												size("UIListLayout", instance_c)
+-												size = target_hud_new
+-												instance_c = {}
+-												weapon_box = UDim.new
+-												sort_order = 0
+-												layout_order = 8
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												instance_c.PaddingTop = padding
+-												weapon_box = UDim.new
+-												sort_order = 0
+-												layout_order = 10
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												instance_c.PaddingBottom = padding
+-												weapon_box = UDim.new
+-												sort_order = 0
+-												layout_order = 10
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												instance_c.PaddingLeft = padding
+-												weapon_box = UDim.new
+-												layout_order = c1002[6][c1002[5]][137] -- K[137] = 10
+-												sort_order = 0
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												instance_c.PaddingRight = padding
+-												instance_c.Parent = from_scale
+-												size("UIPadding", instance_c)
+-												weapon_box = cosmetic_ui_text
+-												layout_order = {}
+-												layout_order.BackgroundTransparency = 1
+-												padding = UDim2.new
+-												instance_c = c1002[6][c1002[5]][68] -- K[68] = 1
+-												local part = 0
+-												local gui = 0
+-												local r14_2 = 18
+-												size = padding
+-												size = size(instance_c, part, gui, r14_2)
+-												layout_order.Size = size
+-												layout_order.Text = "Cosmetic Changer"
+-												layout_order.TextSize = 14
+-												sort_order = cosmetic_ui_next
+-												sort_order = sort_order()
+-												layout_order.LayoutOrder = sort_order
+-												sort_order = c1002[6][c1002[5]][85] -- K[85] = true
+-												layout_order.Active = sort_order
+-												layout_order.Parent = from_scale
+-												sort_order = "TextLabel"
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												r14 = padding
+-												size = cosmetic_ui_track
+-												padding = target_hud_new
+-												gui = {}
+-												gui.BorderSizePixel = 0
+-												sort_order = UDim2.new
+-												local r18_5 = c1002[6][c1002[5]][1] -- K[1] = 0
+-												local size_b = 1
+-												local r19_5 = 0
+-												local r20_5 = 1
+-												local size_c = sort_order
+-												size_c = size_c(size_b, r18_5, r19_5, r20_5)
+-												gui.Size = size_c
+-												layout_order = cosmetic_ui_next
+-												layout_order = layout_order()
+-												gui.LayoutOrder = layout_order
+-												gui.ZIndex = 5
+-												gui.Parent = from_scale
+-												part = "Frame"
+-												instance_c = padding
+-												instance_c = instance_c(part, gui)
+-												part = "BackgroundColor3"
+-												gui = "accent"
+-												size(instance_c, part, gui)
+-												cosmetic_ui_ref.gui = parent
+-												cosmetic_ui_ref.window = from_scale
+-												padding = cosmetic_ui_input
+-												size = "weapon filter"
+-												instance_c = "grenade launcher..."
+-												weapon_box = padding
+-												weapon_box = weapon_box(from_scale, size, instance_c)
+-												cosmetic_ui_ref.weapon_box = weapon_box
+-												padding = cosmetic_ui_grid
+-												size = c1002[6][c1002[5]][85] -- K[85] = true
+-												weapon_box = padding
+-												weapon_box = weapon_box(from_scale, size)
+-												cosmetic_ui_ref.weapon_grid = weapon_box
+-												padding = cosmetic_ui_input
+-												size = "cosmetic filter"
+-												instance_c = "red..."
+-												weapon_box = padding
+-												weapon_box = weapon_box(from_scale, size, instance_c)
+-												cosmetic_ui_ref.cosmetic_box = weapon_box
+-												padding = cosmetic_ui_grid
+-												size = c1002[6][c1002[5]][13] -- K[13] = false
+-												weapon_box = padding
+-												weapon_box = weapon_box(from_scale, size)
+-												cosmetic_ui_ref.cosmetic_grid = weapon_box
+-												weapon_box = cosmetic_ui_text
+-												layout_order = {}
+-												layout_order.BackgroundTransparency = 1
+-												sort_order = c1002[6][c1002[5]][13] -- K[13] = false
+-												layout_order.AutoButtonColor = sort_order
+-												padding = UDim2.new
+-												size_b = 1
+-												r18_5 = 0
+-												r19_5 = 0
+-												r20_5 = 16
+-												size_c = padding
+-												size_c = size_c(size_b, r18_5, r19_5, r20_5)
+-												layout_order.Size = size_c
+-												layout_order.Text = ""
+-												sort_order = cosmetic_ui_next
+-												sort_order = sort_order()
+-												layout_order.LayoutOrder = sort_order
+-												sort_order = c1002[6][c1002[5]][13] -- K[13] = false
+-												layout_order.Visible = sort_order
+-												layout_order.Parent = from_scale
+-												sort_order = "TextButton"
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												weapon_box = padding
+-												instance_c = target_hud_new
+-												part = {}
+-												sort_order = cosmetic_ui_color
+-												sort_order = sort_order("element")
+-												part.BackgroundColor3 = sort_order
+-												part.BorderSizePixel = 0
+-												size = UDim2.fromOffset
+-												padding = c1002[6][c1002[5]]
+-												sort_order = padding[99]
+-												layout_order = 12
+-												padding = size
+-												padding = padding(sort_order, layout_order)
+-												part.Size = padding
+-												padding = UDim2.new
+-												size_b = 0
+-												r18_5 = 0
+-												r19_5 = 0.5
+-												r20_5 = -6
+-												size_c = padding
+-												size_c = size_c(size_b, r18_5, r19_5, r20_5)
+-												part.Position = size_c
+-												part.ZIndex = 6
+-												part.Parent = weapon_box
+-												sort_order = "Frame"
+-												padding = instance_c
+-												layout_order = part
+-												padding = padding(sort_order, layout_order)
+-												size_c = padding
+-												size = cosmetic_ui_track
+-												padding = target_hud_new
+-												gui = {}
+-												layout_order = Enum.ApplyStrokeMode
+-												layout_order = layout_order.Border
+-												gui.ApplyStrokeMode = layout_order
+-												gui.Parent = size_c
+-												part = "UIStroke"
+-												instance_c = padding
+-												instance_c = instance_c(part, gui)
+-												part = "Color"
+-												gui = "outline"
+-												size(instance_c, part, gui)
+-												instance_c = cosmetic_ui_text
+-												part = {}
+-												part.BackgroundTransparency = 1
+-												size = UDim2.fromOffset
+-												sort_order = c1002[6][c1002[5]][153] -- K[153] = 20
+-												layout_order = 0
+-												padding = size
+-												padding = padding(sort_order, layout_order)
+-												part.Position = padding
+-												padding = UDim2.new
+-												layout_order = c1002[6][c1002[5]]
+-												r20_5 = layout_order[68]
+-												r18_5 = 1
+-												r19_5 = -20
+-												local r21_2 = 0
+-												size_b = padding
+-												size_b = size_b(r18_5, r19_5, r20_5, r21_2)
+-												part.Size = size_b
+-												part.Text = "inverted"
+-												sort_order = Enum.TextXAlignment
+-												sort_order = sort_order.Left
+-												part.TextXAlignment = sort_order
+-												sort_order = c1002[6][c1002[5]][200] -- K[200] = 6
+-												part.ZIndex = sort_order
+-												part.Parent = weapon_box
+-												instance_c("TextLabel", part)
+-												cosmetic_ui_ref.inverted_row = weapon_box
+-												cosmetic_ui_ref.inverted_box = size_c
+-												layout_order = weapon_box.Activated
+-												sort_order = layout_order
+-												padding = layout_order.Connect
+-												layout_order = function(...)
+-													local R_2 = {}
+-													local weapon = cosmetic_ui_ref.weapon
+-													local r11
+-													if weapon then
+-														cosmetic_ui_set_check(not cosmetic_ui_ref.inverted_state)
+-														local wrap = cosmetic_changer_entry(cosmetic_ui_ref.weapon).wrap
+-														local inverted_state = cosmetic_ui_ref.inverted_state
+-														if not (inverted_state) then
+-															inverted_state = r11
+-														end
+-														wrap.inverted = inverted_state
+-														cosmetic_changer_save()
+-														cosmetic_unlock_sync(cosmetic_ui_ref.weapon, "wrap", true)
+-														cosmetic_changer_queue(cosmetic_ui_ref.weapon)
+-													end
+-												end
+-												padding(sort_order, layout_order)
+-												padding = cosmetic_ui_button
+-												size = cosmetic_ui_ref.mode
+-												weapon_box = padding
+-												weapon_box = weapon_box(from_scale, size)
+-												cosmetic_ui_ref.mode_button = weapon_box
+-												padding = cosmetic_ui_ref.mode_button
+-												layout_order = cosmetic_ui_next
+-												layout_order = layout_order()
+-												padding.LayoutOrder = layout_order
+-												padding = target_hud_new
+-												gui = {}
+-												sort_order = 4229324973
+-												vV_1 = sort_order
+-												gui.BackgroundTransparency = 1
+-												sort_order = UDim2.new
+-												size_b = 1
+-												r18_5 = 0
+-												r19_5 = 0
+-												r20_5 = 0
+-												size_c = sort_order
+-												size_c = size_c(size_b, r18_5, r19_5, r20_5)
+-												gui.Size = size_c
+-												layout_order = Enum.AutomaticSize
+-												layout_order = layout_order.Y
+-												gui.AutomaticSize = layout_order
+-												layout_order = cosmetic_ui_next
+-												layout_order = layout_order()
+-												gui.LayoutOrder = layout_order
+-												gui.Visible = false
+-												gui.ZIndex = 5
+-												gui.Parent = from_scale
+-												part = "Frame"
+-												instance_c = padding
+-												parent_b = instance_c(part, gui)
+-												size = target_hud_new
+-												part = {}
+-												sort_order = Enum.SortOrder
+-												sort_order = sort_order.LayoutOrder
+-												part.SortOrder = sort_order
+-												weapon_box = UDim.new
+-												sort_order = c1002[6][c1002[5]][1] -- K[1] = 0
+-												layout_order = 2
+-												padding = weapon_box
+-												padding = padding(sort_order, layout_order)
+-												part.Padding = padding
+-												part.Parent = parent_b
+-												size("UIListLayout", part)
+-												padding = ipairs
+-												size = COSMETIC_CHANGER_KINDS
+-												sort_order = padding
+-												layout_order = size
+-												sort_order, layout_order, weapon_box = sort_order(layout_order)
+-												fn_value = coroutine.wrap(VM.vD)
+-												fn_value(VM, sort_order, layout_order, weapon_box)
+-												vG_1 = fn_value
+-											end
+-											while true do
+-												t21171873_1, t21171874_1, t21171875_1 = vG_1()
+-												if not t21171873_1 then
+-													break
+-												end
+-												do
+-													local layout_order_b = t21171874_1
+-													local mode = t21171875_1
+-													R_1[5] = cosmetic_ui_button
+-													local fn_value_e = R_1[5]
+-													local connect = mode
+-													fn_value_e = fn_value_e(parent_b, connect)
+-													fn_value_e.LayoutOrder = layout_order_b
+-													R_1[5] = fn_value_e.Activated
+-													local r13 = R_1[5]
+-													connect = R_1[5].Connect
+-													R_1[5] = vV_1
+-													R_1[5] = 157635430
+-													local gui_b = parent_b
+-													local c1010 = CELL(R_1, 5)
+-													fn_value_e = function(...)
+-														gui_b.Visible = false
+-														cosmetic_ui_ref.mode = mode
+-														cosmetic_ui_update()
+-													end
+-													local r16_3
+-													r16_3 = 84158568
+-													R_1[5] = r16_3
+-													connect(r13, fn_value_e)
+-												end
+-											end
+-											do
+-												R_1[5] = cosmetic_ui_ref.mode_button
+-												local activated = R_1[5].Activated
+-												local activated_ref = activated
+-												R_1[5] = activated.Connect
+-												activated = vC_1
+-												activated = 92308436
+-												local gui_c = parent_b
+-												local r8 = function(...)
+-													gui_c.Visible = (not gui_c.Visible)
+-												end
+-												local r10_4
+-												activated = r10_4
+-												R_1[5](activated_ref, r8)
+-												R_1[5] = cosmetic_ui_build_rest
+-												CLOSEK(R_1, 5)
+-												do return R_1[5](from_scale, r14) end
+-											end
+-										end
+-										local c1011 = CELL(R, 118)
+-										local c1012 = r213
+-										local flags_b_ref_209 = flags_b
+-										cosmetic_ui_build_rest = function(...)
+-											-- [fix 11-08 C_loadout_cosmetics] C31: lifted body was garbled and ended in junk -> clean n2 cosmetic_ui_build_rest
+-											-- (c1012 = UI lib, c1013 = flags, c1014 = UserInputService, c1015 = RunService)
+-											local window, handle = ...
+-											local ui = cosmetic_ui
+-											local applyAll = cosmetic_ui_button(window, "apply selected to all")
+-											applyAll.LayoutOrder = cosmetic_ui_next()
+-											cosmetic_ui_confirm(applyAll, cosmetic_ui_apply_all)
+-											local row = target_hud_new("Frame", {
+-												BackgroundTransparency = 1,
+-												Size = UDim2.new(1, 0, 0, 22),
+-												LayoutOrder = cosmetic_ui_next(),
+-												ZIndex = 5,
+-												Parent = window,
+-											})
+-											local resetButton = cosmetic_ui_button(row, "reset to defaults", UDim2.new(0.5, -3, 1, 0))
+-											local closeButton = cosmetic_ui_button(row, "close", UDim2.new(0.5, -3, 1, 0))
+-											closeButton.Position = UDim2.new(0.5, 3, 0, 0)
+-											cosmetic_ui_confirm(resetButton, cosmetic_ui_reset)
+-											closeButton.Activated:Connect(function()
+-												local setter = c1012.config_flags and c1012.config_flags.cosmetics_changer_show
+-												if setter then
+-													pcall(setter, false)
+-												else
+-													flags_b_ref_209.cosmetics_changer_show = false
+-												end
+-												cosmetic_changer_sync()
+-											end)
+-											cosmetic_ui_text("TextLabel", {
+-												BackgroundTransparency = 1,
+-												Size = UDim2.new(1, 0, 0, 14),
+-												Text = "right click a weapon to toggle the skin changer for it.",
+-												TextTransparency = 0.5,
+-												LayoutOrder = cosmetic_ui_next(),
+-												Visible = not IsMobileDevice,
+-												Parent = window,
+-											})
+-											if handle then
+-												handle.InputBegan:Connect(function(input)
+-													local touch = input.UserInputType == Enum.UserInputType.Touch
+-													if input.UserInputType ~= Enum.UserInputType.MouseButton1 and not touch then
+-														return
+-													end
+-													if ui.dragging then
+-														return
+-													end
+-													local function pointer()
+-														if touch then
+-															return Vector2.new(input.Position.X, input.Position.Y)
+-														end
+-														return user_input_service:GetMouseLocation()
+-													end
+-													local last = pointer()
+-													ui.drag_input = input
+-													ui.dragging = r119.RenderStepped:Connect(function()
+-														local now = pointer()
+-														window.Position = window.Position + UDim2.fromOffset(now.X - last.X, now.Y - last.Y)
+-														last = now
+-													end)
+-												end)
+-											end
+-											local randomButton, _, randomTitle = cosmetic_ui_slot(ui.cosmetic_grid, "Random", "Random", true, "rbxassetid://94238795177693", 0.5)
+-											if randomTitle then
+-												randomTitle:Destroy()
+-											end
+-											randomButton.LayoutOrder = -1
+-											randomButton.Name = "!Random"
+-											randomButton.Activated:Connect(function()
+-												if not ui.weapon then
+-													return
+-												end
+-												local entry = cosmetic_changer_entry(ui.weapon)[ui.mode]
+-												local rolled = cosmetic_changer_roll(ui.weapon, ui.mode, entry.name)
+-												if rolled then
+-													entry.name = rolled
+-													entry.random = false
+-													if ui.mode == "skin" then
+-														local slot = ui.weapon_slots[ui.weapon]
+-														if slot then
+-															slot.preview.Image = cosmetic_ui_skin_image(ui.weapon, rolled)
+-														end
+-													end
+-													cosmetic_changer_save()
+-													pcall(cosmetic_unlock_sync, ui.weapon, ui.mode, true)
+-													cosmetic_ui_update()
+-													if ui.mode ~= "finisher" then
+-														cosmetic_changer_queue(ui.weapon)
+-													end
+-												end
+-											end)
+-											ui.random_button = randomButton
+-											local weapons = cosmetic_changer_weapons()
+-											for index, weapon in ipairs(weapons) do
+-												local skinName = cosmetic_changer_entry(weapon).skin.name
+-												local button, preview, title = cosmetic_ui_slot(ui.weapon_grid, weapon, skinName, true)
+-												button.Name = string.char(index + 4)
+-												ui.weapon_slots[weapon] = {
+-													button = button,
+-													preview = preview,
+-													title = title,
+-													name = button.Name,
+-													text = title.Text,
+-												}
+-												button.Activated:Connect(function()
+-													cosmetic_ui_select_weapon(weapon)
+-												end)
+-												button.MouseButton2Click:Connect(function()
+-													local entry = cosmetic_changer_entry(weapon)[ui.mode]
+-													entry.enabled = not entry.enabled
+-													cosmetic_ui_weapon_state(weapon)
+-													cosmetic_changer_save()
+-													pcall(cosmetic_unlock_sync, weapon, ui.mode, true)
+-													if ui.mode ~= "finisher" then
+-														cosmetic_changer_queue(weapon)
+-													end
+-												end)
+-												cosmetic_ui_weapon_state(weapon)
+-											end
+-											if weapons[1] then
+-												cosmetic_ui_select_weapon(weapons[1])
+-											end
+-											task.spawn(function()
+-												while ui.gui do
+-													task.wait(0.5)
+-													if ui.gui and ui.gui.Enabled then
+-														pcall(cosmetic_ui_order_held)
+-													end
+-												end
+-											end)
+-											return ui
+-										end
+-										R[5] = user_input_service.InputEnded
+-										R[5].Connect(R[5], function(...)
+-											local input = ...
+-											local dragging, dragging_b, drag_input
+-											if input.UserInputType ~= Enum.UserInputType.MouseButton1 then
+-												if not (input ~= cosmetic_ui.drag_input) then
+-													if cosmetic_ui.dragging then
+-														dragging = cosmetic_ui.dragging
+-														dragging:Disconnect()
+-														cosmetic_ui.dragging = dragging_b
+-														cosmetic_ui.drag_input = drag_input
+-													end
+-												end
+-											else
+-												if cosmetic_ui.dragging then
+-													dragging = cosmetic_ui.dragging
+-													dragging:Disconnect()
+-													cosmetic_ui.dragging = dragging_b
+-													cosmetic_ui.drag_input = drag_input
+-												end
+-											end
+-										end)
+-										local flags_b_ref_210 = flags_b
+-										local c1017 = CELL(R, 118)
+-										cosmetic_changer_sync = function(...)
+-											local enabled, gui, gui_b, cosmetic_ui2, cosmetic_slots
+-											if flags_b_ref_210.cosmetics_changer_show then
+-												if menu_open_state then
+-													enabled = c1017[6][c1017[5]][85] -- K[85] = true
+-													if enabled then
+-														if pcall(cosmetic_ui_build) then
+-															if cosmetic_ui.gui then
+-																cosmetic_ui.gui.Enabled = enabled
+-																if enabled then
+-																	pcall(cosmetic_ui_order_held)
+-																	pcall(cosmetic_ui_fit)
+-																end
+-															end
+-														else
+-															if cosmetic_ui.gui then
+-																gui = cosmetic_ui.gui
+-																gui:Destroy()
+-															end
+-															cosmetic_ui.gui = gui_b
+-															cosmetic_ui.random_button = gui_b
+-															cosmetic_ui.weapon_slots = ({})
+-															cosmetic_ui2 = cosmetic_ui
+-															cosmetic_slots = {}
+-															cosmetic_slots.skin = ({})
+-															cosmetic_ui2.cosmetic_slots = cosmetic_slots
+-															cosmetic_ui.visible = ({})
+-														end
+-													else
+-														enabled = c1017[6][c1017[5]][13] -- K[13] = false
+-														if enabled then
+-															if pcall(cosmetic_ui_build) then
+-																if cosmetic_ui.gui then
+-																	cosmetic_ui.gui.Enabled = enabled
+-																	if enabled then
+-																		pcall(cosmetic_ui_order_held)
+-																		pcall(cosmetic_ui_fit)
+-																	end
+-																end
+-															else
+-																if cosmetic_ui.gui then
+-																	gui = cosmetic_ui.gui
+-																	gui:Destroy()
+-																end
+-																cosmetic_ui.gui = gui_b
+-																cosmetic_ui.random_button = gui_b
+-																cosmetic_ui.weapon_slots = ({})
+-																cosmetic_ui2 = cosmetic_ui
+-																cosmetic_slots = {}
+-																cosmetic_slots.skin = ({})
+-																cosmetic_ui2.cosmetic_slots = cosmetic_slots
+-																cosmetic_ui.visible = ({})
+-															end
+-														else
+-															if cosmetic_ui.gui then
+-																cosmetic_ui.gui.Enabled = enabled
+-																if enabled then
+-																	pcall(cosmetic_ui_order_held)
+-																	pcall(cosmetic_ui_fit)
+-																end
+-															end
+-														end
+-													end
+-												else
+-													enabled = c1017[6][c1017[5]][13] -- K[13] = false
+-													if enabled then
+-														if pcall(cosmetic_ui_build) then
+-															if cosmetic_ui.gui then
+-																cosmetic_ui.gui.Enabled = enabled
+-																if enabled then
+-																	pcall(cosmetic_ui_order_held)
+-																	pcall(cosmetic_ui_fit)
+-																end
+-															end
+-														else
+-															if cosmetic_ui.gui then
+-																gui = cosmetic_ui.gui
+-																gui:Destroy()
+-															end
+-															cosmetic_ui.gui = gui_b
+-															cosmetic_ui.random_button = gui_b
+-															cosmetic_ui.weapon_slots = ({})
+-															cosmetic_ui2 = cosmetic_ui
+-															cosmetic_slots = {}
+-															cosmetic_slots.skin = ({})
+-															cosmetic_ui2.cosmetic_slots = cosmetic_slots
+-															cosmetic_ui.visible = ({})
+-														end
+-													else
+-														if cosmetic_ui.gui then
+-															cosmetic_ui.gui.Enabled = enabled
+-															if enabled then
+-																pcall(cosmetic_ui_order_held)
+-																pcall(cosmetic_ui_fit)
+-															end
+-														end
+-													end
+-												end
+-											else
+-												enabled = c1017[6][c1017[5]][13] -- K[13] = false
+-												if enabled then
+-													if pcall(cosmetic_ui_build) then
+-														if cosmetic_ui.gui then
+-															cosmetic_ui.gui.Enabled = enabled
+-															if enabled then
+-																pcall(cosmetic_ui_order_held)
+-																pcall(cosmetic_ui_fit)
+-															end
+-														end
+-													else
+-														if cosmetic_ui.gui then
+-															gui = cosmetic_ui.gui
+-															gui:Destroy()
+-														end
+-														cosmetic_ui.gui = gui_b
+-														cosmetic_ui.random_button = gui_b
+-														cosmetic_ui.weapon_slots = ({})
+-														cosmetic_ui2 = cosmetic_ui
+-														cosmetic_slots = {}
+-														cosmetic_slots.skin = ({})
+-														cosmetic_ui2.cosmetic_slots = cosmetic_slots
+-														cosmetic_ui.visible = ({})
+-													end
+-												else
+-													if cosmetic_ui.gui then
+-														cosmetic_ui.gui.Enabled = enabled
+-														if enabled then
+-															pcall(cosmetic_ui_order_held)
+-															pcall(cosmetic_ui_fit)
+-														end
+-													end
+-												end
+-											end
+-										end
+-										shake = type(r213.on_theme)
+-									end
+-									if shake == "function" then
+-										pcall(r213.on_theme, r213, cosmetic_ui_repaint)
+-									end
+ 									R[4] = r213.accent_refreshers
+ 									if not R[4] then
+ 										R[4] = {} -- [fix p3 G24] n2 21655: UI library without accent_refreshers -> {} (was a jump to self-loop cut 24079: main died)
+ 									end
+ 									r213.accent_refreshers = R[4]
+ 									shake = table.insert
+-									shake(r213.accent_refreshers, cosmetic_ui_repaint)
+ 									MUSIC_PLAYER_URL = "https://raw.githubusercontent.com/SleepyScriptsHolderAntiSkids/storage/refs/heads/main/Rivals%20Music%20Player.lua"
+ 									shake = music_player
+ 									if not shake then
